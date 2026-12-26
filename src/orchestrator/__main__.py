@@ -1,10 +1,14 @@
 
-from orchestrator.tools.read_file import read_text
+from dotenv import load_dotenv
+from orchestrator.lmm.agent import Agent
+
+
 
 def main():
-  readme_path = "README.md"
-  readme_content = read_text(readme_path)
-  print(readme_content)
+  load_dotenv()  # loads GEMINI_API_KEY, so call it first
+  agent = Agent("You are a helpful teacher.")
+  answer = agent.ask("What is the capital of France?")
+  print(f"Answer: {answer}")
 
 
 # Start the program
