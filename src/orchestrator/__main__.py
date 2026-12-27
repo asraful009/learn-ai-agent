@@ -1,14 +1,12 @@
 
 from dotenv import load_dotenv
 from orchestrator.lmm.agent import Agent
-
-
+from orchestrator.tools import FUNCTIONS, TOOLS
 
 def main():
   load_dotenv()  # loads GEMINI_API_KEY, so call it first
-  agent = Agent("You are a helpful teacher.")
-  answer = agent.ask("What is the capital of France?")
-  print(f"Answer: {answer}")
+  agent = Agent(TOOLS, FUNCTIONS)
+  print(agent.ask("Read notes.txt and summarise it."))
 
 
 # Start the program
